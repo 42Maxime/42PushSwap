@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 13:54:19 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/27 18:42:09 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:38:25 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ft_print_string(char *s)
 
 	i = 0;
 	if (!s)
-		return (ft_print_string("(null)"));
+		return (ft_print_string("error\n")); // MAXIME A ENLEVER----------------------
 	while (s[i])
 	{
 		write(1, &s[i], 1);

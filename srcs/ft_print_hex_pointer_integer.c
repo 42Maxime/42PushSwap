@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:41:22 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/27 18:42:07 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:12:12 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ int	ft_print_integer(int i, int *p)
 {
 	if (i == -2147483648)
 	{
-		write(1, "-2147483648", 11);
 		return (11);
 	}
 	if (i < 0)
@@ -87,10 +86,7 @@ int	ft_print_pointer(unsigned long n, char *base, int *p, int w)
 int	ft_check_nil(unsigned long n, int *p)
 {
 	if (n == 0)
-	{
-		ft_print_string("(nil)");
 		return (1);
-	}
 	else
 	{
 		ft_print_string("0x");

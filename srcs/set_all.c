@@ -1,14 +1,34 @@
 
 #include "../include/push_swap.h"
 
-void	set_all(t_all *all, int argc)
+int	set_all(t_all *all, int argc)
 {
+	int	error;
+
 	all->argc_copy = argc;
 	all->flag_type = get_flag(all);
+	if (all->flag_type == -1)
+		return (-1);
 	all->bench = get_bench(all);
+	if (all->bench == -1)
+		return (-1);
 	all->n_args = get_n_args(all);
+	if (all->n_args == -1)
+		return (-1);
 	all->stack_a = malloc(sizeof(int) * all->n_args);
+	if (!all->stack_a)
+		return (-1);
 	all->stack_b = malloc(sizeof(int) * all->n_args);
+	if (all->stack_b)
+		return (-1);
+	error = set_all_split(all);
+	if (error == -1)
+		return (-1);
+	return (0);
+}
+
+int	set_all_split(t_all *all)
+{
 	all->fa = 0;
 	all->fb = all->n_args;
 	all->tsa = all->n_args;
@@ -20,10 +40,13 @@ void	set_all(t_all *all, int argc)
 	all->chunk_size = 0;
 	all->chunk_min = 0;
 	all->max_bites = 0;
-	all->disorder_value = compute_disorder(all);
 	all->bool = 0;
+	compute_disorder(all);
+	if (all->disorder_value > 1 || all->disorder_value < 0)
+		return (-1);
 	set_all_bench_value(all);
 	fill_tsa(all);
+	return (0);
 }
 
 void	set_all_bench_value(t_all *all)

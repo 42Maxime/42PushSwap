@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:09:52 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/27 14:09:03 by viroy            ###   ########.fr       */
+/*   Updated: 2026/11/30 11:46:16 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
 
-float	compute_disorder(t_all *all)
+void	compute_disorder(t_all *all)
 {
 	float	mistakes;
 	float	total_pairs;
@@ -22,7 +22,7 @@ float	compute_disorder(t_all *all)
 	i = 0;
 	mistakes = 0;
 	total_pairs = 0;
-	while (i < all->tsa)
+	while (i < all->tsa - 1) // MONTRER -1 A MAXIME 30/11 10h45
 	{
 		j = i + 1;
 		while (j < all->tsa)
@@ -34,5 +34,6 @@ float	compute_disorder(t_all *all)
 		}
 		i++;
 	}
-	return (mistakes / total_pairs);
+	all->disorder_value = (mistakes / total_pairs) * 10000; // MONTRER -1 A MAXIME 30/11 10h45
+	return ;
 }

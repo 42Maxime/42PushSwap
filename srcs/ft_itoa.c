@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 14:25:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/27 18:42:42 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:04:28 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,11 @@ static char	*aa_putnumber(long n, char *str)
 {
 	char	c;
 
-	if (n < 0)
-	{
-		n = n * -1;
-		aa_strcat('-', str);
-	}
+	//if (n < 0)
+	//{
+	//	n = n * -1;
+	//	aa_strcat('-', str);
+	//}
 	if (n > 9)
 		aa_putnumber(n / 10, str);
 	c = (n % 10) + '0';
@@ -66,11 +66,6 @@ char	*ft_itoa(int n)
 	str = malloc(sizeof(char) * (len + 1));
 	if (!str)
 		return (NULL);
-	if (w == -2147483648)
-	{
-		write(1, "-2147483648", 11);
-		return (str);
-	}
 	str[0] = '\0';
 	str = aa_putnumber(w, str);
 	return (str);

@@ -1,46 +1,125 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 10:44:33 by mafouche          #+#    #+#             */
+/*   Updated: 2026/11/30 12:19:19 by mafouche         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../include/push_swap.h"
 
-void	choose_smc(t_all *all)
+int	is_really_a_flag(char *str)
 {
-	if (all->flag_type == 1)
-		simple_algo(all);
-	else if (all->flag_type == 2)
-		medium_algo(all);
-	else if (all->flag_type == 4)
-		complex_algo(all);
-	else if (all->flag_type == 8)
-		adaptive_algo(all);
-	else if (all->flag_type == 0)
-		adaptive_algo(all);
+	int	j;
+
+	j = ft_strlen(str);
+	if (strncmp(str, "--simple", j) == 0)
+		return (0);
+	else if (strncmp(str, "--medium", j) == 0)
+		return (0);
+	else if (strncmp(str, "--complex", j) == 0)
+		return (0);
+	else if (strncmp(str, "--adaptive", j) == 0)
+		return (0);
+	else if (strncmp(str, "--bench", j) == 0)
+		return (0);
 	else
-		// error
-	return ;
+		return (-1);
 }
 
-void	call_algo(t_all *all)
+int	flags_error(t_all *all)
 {
-	choose_smc(all);
+	int	i;
+
+	i = 1;
+	all->flag_counter = 0;
+	while (i < all->argc_copy)
+	{
+		if (all->argv_copy[i][0] == '-' && all->argv_copy[i][1] == '-')
+		{
+			if (is_really_a_flag(all->argv_copy[i]) < 0)
+				return (-1);
+			all->flag_counter += 1;
+		}
+		i++;
+	}
+	if (all->flag_counter > 2 && all->bench == 0)
+		return (-1);
+	return (0);
 }
 
-void	show_bench(t_all *all)
+int	number_error(t_all *all)
 {
-	char	*strat;
+	int	i;
 
-	if (all->bench != 16)
-		return ;
-	if (all->flag_type == 1)
-		strat = "Simple";
-	else if (all->flag_type == 2)
-		strat = "Medium";
-	else if (all->flag_type == 4)
-		strat = "Complex";
-	else if (all->flag_type == 8)
-		strat = "Adaptive";
-	ft_printf("[bench] disorder:  %f%%\n", all->disorder_value);
-	ft_printf("[bench] strategy:  %s / %s\n", strat, all->strat);
-	ft_printf("[bench] total_ops:  %d\n", all->count_all_ops);
-	ft_printf("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n", all->sa_count, all->sb_count, all->ss_count, all->pa_count, all->pb_count);
-	ft_printf("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n", all->ra_count, all->rb_count, all->rr_count, all->rra_count, all->rrb_count, all->rrr_count);
+	i = 1 + all->flag_counter;
+	while (i < all->argc_copy)
+	{
+		if (ft_isdigit(all->argv_copy[i]) == -1)
+			return (-1);
+		i++;
+	}
+	return (0);
+}
+
+int	extra_error(t_all *all)
+{
+	int	i;
+
+	i = 1 + all->flag_counter;
+	while (i < all->argc_copy)
+	{
+		if ((all->argv_copy[i][0] < '0' || all->argv_copy[i][0] > '9') &&
+			(all->argv_copy[i][0] != '-'))
+			return (-1);
+		if (all->argv_copy[i][0] == '-' && all->argv_copy[i][1] != '-' ||
+			(all->argv_copy[i][1] < '0' || all->argv_copy[i][1] > '9'))
+			return (-1);
+		i++;
+	}
+	return (0);
+}
+
+int	number_error_overflow(t_all *all, char *argv)
+{
+	if (ft_isdigit(argv) == -1)
+		return (-1);
+	return (0);
+}
+
+int	overflow_error(t_all *all)
+{
+	int	i;
+	int	nbr;
+	
+	i = 1 + all->flag_counter;
+	while (i < all->argc_copy)
+	{
+		if (number_error_overflow(all, all->argv_copy[i]) == -1)
+			i++;
+		nbr = ft_atoi(all->argv_copy[i]);
+		if (nbr == -1)
+			return (-1);
+		i++;
+	}
+	return (0);
+}
+
+int	error_management(t_all *all)
+{
+	if (flags_error(all) < 0)
+		return (-1);
+	if (number_error(all) < 0)
+		return (-1);
+	if (overflow_error(all) < 0)
+		return (-1);
+	if (extra_error(all) < 0)
+		return (-1);
+	return (0);
 }
 
 int	main(int argc, char **argv)
@@ -48,9 +127,14 @@ int	main(int argc, char **argv)
 	t_all all;
 
 	all.argv_copy = argv;
+	if (error_management(&all) < 0)
+	{
+		write(2, "Error\n", 6);
+		return (0);
+	}
 	set_all(&all, argc);
 	call_algo(&all);
-	show_bench(&all);
+	//show_bench(&all);
 
 	return (free(all.stack_a), free(all.stack_b), 0);
 }

@@ -1,4 +1,3 @@
-
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include <stdlib.h>
@@ -8,8 +7,8 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include <sys/stat.h>
-//# define MY_INT_MAX 2147483647
-//# define MY_INT_MIN -2147483648
+# define MY_INT_MAX 2147483647
+# define MY_INT_MIN -2147483648
 # define FLAG_SIMPLE 1
 # define FLAG_MEDIUM 2
 # define FLAG_COMPLEX 4
@@ -51,6 +50,7 @@ typedef	struct		s_all
 	int				rrr_count;
 	int				count_all_ops;
 	char			*strat;
+	int				flag_counter;
 }					t_all;
 
 // MAIN & PARSING
@@ -67,7 +67,7 @@ void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	adaptive_algo(t_all *all);
-void	set_all(t_all *all, int argc);
+int		set_all(t_all *all, int argc);
 int		ft_print_string(char *s);
 int		ft_print_char(int i);
 int		ft_print_percent(char c);
@@ -79,9 +79,12 @@ int		ft_print_pointer(unsigned long n, char *base, int *p, int w);
 int		ft_check_nil(unsigned long n, int *p);
 int		ft_printf(const char *format, ...);
 void	set_all_bench_value(t_all *all);
+void	convert_disorder(t_all *all);
+void	call_algo(t_all *all);
+int		set_all_split(t_all *all);
 
 // DISORDER
-float	compute_disorder(t_all *all);
+void	compute_disorder(t_all *all);
 
 // FUNCTION
 void	pa(t_all *all);

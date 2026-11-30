@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:42:27 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/27 15:42:44 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:54:33 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,7 @@ int	ft_atoi(const char *nptr)
 		result += nptr[i] - '0';
 		i++;
 	}
+	if (sign * result < -2147483648 || sign * result > 2147483647)
+		return (-1);
 	return (sign * result);
 }
