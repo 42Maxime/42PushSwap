@@ -7,6 +7,7 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include <sys/stat.h>
+# include "get_next_line.h"
 # define MY_INT_MAX 2147483647
 # define MY_INT_MIN -2147483648
 # define FLAG_SIMPLE 1
@@ -89,7 +90,8 @@ int		set_all_split(t_all *all);
 void	*ft_memcpy(void *dest, const void *src, size_t n);
 void	*ft_calloc(size_t nmemb, size_t size);
 void	show_bench(t_all *all);
-void	ft_putstr_delamort_fd(char *s, int fd, int len);
+char	*get_next_line(int fd);
+int		execute_func(char	*line, t_all *all);
 
 // DISORDER
 void	compute_disorder(t_all *all);

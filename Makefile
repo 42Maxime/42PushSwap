@@ -6,37 +6,69 @@
 #    By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 11:50:17 by mafouche          #+#    #+#              #
-#    Updated: 2026/11/16 11:51:26 by mafouche         ###   ########.fr        #
+#    Updated: 2026/11/30 17:36:44 by mafouche         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = pushswap.a
+NAME		= push_swap
+BONUS_NAME	= checker
 
-CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror -Iinclude
 
-AR = ar
-ARFLAGS = rcs
+COMMON_SRCS	= srcs/adaptive_algo.c \
+			  srcs/algo_and_bench.c \
+			  srcs/atoi.c \
+			  srcs/complex_algo.c \
+			  srcs/convert_disorder.c \
+			  srcs/disorder.c \
+			  srcs/ft_calloc.c \
+			  srcs/ft_itoa.c \
+			  srcs/ft_memcpy.c \
+			  srcs/ft_print_char_string_percent.c \
+			  srcs/ft_print_hex_pointer_integer.c \
+			  srcs/ft_printf.c \
+			  srcs/func_1.c \
+			  srcs/func_2.c \
+			  srcs/func_3.c \
+			  srcs/is_digit.c \
+			  srcs/medium_algo_2.c \
+			  srcs/medium_algo.c \
+			  srcs/set_all.c \
+			  srcs/simple_algo.c \
+			  srcs/strlen.c \
+			  srcs/strncmp.c \
+			  srcs/write.c
 
-SRCS = "[our files]"
+MAIN_SRC	= srcs/main.c
 
-OBJS = $(SRCS:.c=.o)
+BONUS_SRCS	= srcs/checker_bonus.c \
+			  srcs/get_next_line.c \
+			  srcs/get_next_line_utils.c
+
+COMMON_OBJS	= $(COMMON_SRCS:.c=.o)
+MAIN_OBJ	= $(MAIN_SRC:.c=.o)
+BONUS_OBJS	= $(BONUS_SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(AR) $(ARFLAGS) $(NAME) $(OBJS)
+$(NAME): $(COMMON_OBJS) $(MAIN_OBJ)
+	$(CC) $(CFLAGS) $(COMMON_OBJS) $(MAIN_OBJ) -o $(NAME)
 
-%.o: %.c push_swap.h
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(COMMON_OBJS) $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(COMMON_OBJS) $(BONUS_OBJS) -o $(BONUS_NAME)
+
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -f $(COMMON_OBJS) $(MAIN_OBJ) $(BONUS_OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(BONUS_NAME)
 
-re: fclean
-	$(MAKE) all
+re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re
