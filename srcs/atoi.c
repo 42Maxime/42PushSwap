@@ -6,13 +6,13 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:42:27 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/30 11:54:33 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:33:02 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/push_swap.h"
 
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
 	int			i;
 	int			sign;
@@ -36,6 +36,6 @@ int	ft_atoi(const char *nptr)
 		i++;
 	}
 	if (sign * result < -2147483648 || sign * result > 2147483647)
-		return (-1);
+		return (-300000000000);
 	return (sign * result);
 }

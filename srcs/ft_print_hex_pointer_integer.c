@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:41:22 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/30 12:12:12 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:33:03 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,13 @@ int	ft_print_integer(int i, int *p)
 	if (i < 0)
 	{
 		i *= -1;
-		ft_putchar_fd('-', 1);
+		ft_putchar_fd('-', 2);
 		*p += 1;
 	}
 	if (i > 9)
 		ft_print_integer(i / 10, p);
 	*p += 1;
-	ft_putchar_fd((i % 10) + '0', 1);
+	ft_putchar_fd((i % 10) + '0', 2);
 	return (*p);
 }
 
@@ -36,7 +36,7 @@ int	ft_print_unsigned_decimal(unsigned int i, int *p)
 	if (i > 9)
 		ft_print_unsigned_decimal((i / 10), p);
 	*p += 1;
-	ft_putchar_fd((i % 10) + '0', 1);
+	ft_putchar_fd((i % 10) + '0', 2);
 	return (*p);
 }
 
@@ -54,14 +54,14 @@ int	ft_print_hex(unsigned int n, char *base, char c, int *p)
 		if (n >= i)
 			ft_print_hex(n / i, base, c, p);
 		*p += 1;
-		ft_putchar_fd(base[n % i], 1);
+		ft_putchar_fd(base[n % i], 2);
 	}
 	else if (c == 'X')
 	{
 		if (n >= i)
 			ft_print_hex(n / j, base2, c, p);
 		*p += 1;
-		ft_putchar_fd(base2[n % j], 1);
+		ft_putchar_fd(base2[n % j], 2);
 	}
 	return (*p);
 }
@@ -79,7 +79,7 @@ int	ft_print_pointer(unsigned long n, char *base, int *p, int w)
 	if (n >= i)
 		ft_print_pointer(n / i, base, p, (w + 1));
 	*p += 1;
-	ft_putchar_fd(base[n % i], 1);
+	ft_putchar_fd(base[n % i], 2);
 	return (*p);
 }
 

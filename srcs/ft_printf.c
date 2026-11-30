@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/30 11:30:15 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:42:35 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ int	ft_printf(const char *format, ...)
 		}
 		else
 		{
-			write(1, &format[i], 1);
+			write(2, &format[i], 1);
 			count++;
 		}
 		i++;

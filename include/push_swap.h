@@ -34,6 +34,7 @@ typedef	struct		s_all
 	int				chunk_min;
 	int				max_bites;
 	float			disorder_value;
+	float			disorder_used;
 	char			**argv_copy;
 	int				argc_copy;
 	int				bool;
@@ -51,10 +52,13 @@ typedef	struct		s_all
 	int				count_all_ops;
 	char			*strat;
 	int				flag_counter;
+	int				disorder;
+	char			*disorder_char;
+	char			*dis_one;
 }					t_all;
 
 // MAIN & PARSING
-int		ft_atoi(const char *nptr);
+long	ft_atoi(const char *nptr);
 int		ft_isdigit(char *str);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
 size_t	ft_strlen(const char *s);
@@ -67,7 +71,7 @@ void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
 void	adaptive_algo(t_all *all);
-int		set_all(t_all *all, int argc);
+int		set_all(t_all *all);
 int		ft_print_string(char *s);
 int		ft_print_char(int i);
 int		ft_print_percent(char c);
@@ -82,6 +86,10 @@ void	set_all_bench_value(t_all *all);
 void	convert_disorder(t_all *all);
 void	call_algo(t_all *all);
 int		set_all_split(t_all *all);
+void	*ft_memcpy(void *dest, const void *src, size_t n);
+void	*ft_calloc(size_t nmemb, size_t size);
+void	show_bench(t_all *all);
+void	ft_putstr_delamort_fd(char *s, int fd, int len);
 
 // DISORDER
 void	compute_disorder(t_all *all);

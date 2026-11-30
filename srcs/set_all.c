@@ -1,16 +1,12 @@
 
 #include "../include/push_swap.h"
 
-int	set_all(t_all *all, int argc)
+int	set_all(t_all *all)
 {
 	int	error;
 
-	all->argc_copy = argc;
 	all->flag_type = get_flag(all);
 	if (all->flag_type == -1)
-		return (-1);
-	all->bench = get_bench(all);
-	if (all->bench == -1)
 		return (-1);
 	all->n_args = get_n_args(all);
 	if (all->n_args == -1)
@@ -19,7 +15,7 @@ int	set_all(t_all *all, int argc)
 	if (!all->stack_a)
 		return (-1);
 	all->stack_b = malloc(sizeof(int) * all->n_args);
-	if (all->stack_b)
+	if (!all->stack_b)
 		return (-1);
 	error = set_all_split(all);
 	if (error == -1)
@@ -41,11 +37,11 @@ int	set_all_split(t_all *all)
 	all->chunk_min = 0;
 	all->max_bites = 0;
 	all->bool = 0;
+	set_all_bench_value(all);
+	fill_tsa(all);
 	compute_disorder(all);
 	if (all->disorder_value > 1 || all->disorder_value < 0)
 		return (-1);
-	set_all_bench_value(all);
-	fill_tsa(all);
 	return (0);
 }
 
@@ -82,23 +78,6 @@ int	get_flag(t_all *all)
 			return (FLAG_COMPLEX);
 		if (strncmp(all->argv_copy[i], "--adaptive", j) == 0)
 			return (FLAG_ADAPTIVE);
-		i++;
-	}
-	return (0);
-}
-
-int	get_bench(t_all *all)
-{
-
-	int	i;
-	size_t	j;
-
-	i = 1;
-	while (i < all->argc_copy)
-	{
-		j = ft_strlen(all->argv_copy[i]);
-		if (strncmp(all->argv_copy[i], "--bench", j) == 0)
-			return (FLAG_BENCH);
 		i++;
 	}
 	return (0);

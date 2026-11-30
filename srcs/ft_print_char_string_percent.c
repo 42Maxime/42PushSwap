@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 13:54:19 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/30 11:38:25 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:33:02 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@ int	ft_print_string(char *s)
 
 	i = 0;
 	if (!s)
-		return (ft_print_string("error\n")); // MAXIME A ENLEVER----------------------
+		return (0);
 	while (s[i])
 	{
-		write(1, &s[i], 1);
+		write(2, &s[i], 1);
 		i++;
 	}
 	return (i);
@@ -32,12 +32,12 @@ int	ft_print_char(int i)
 	char	c;
 
 	c = (unsigned char)i;
-	write(1, &c, 1);
+	write(2, &c, 1);
 	return (1);
 }
 
 int	ft_print_percent(char c)
 {
-	write(1, &c, 1);
+	write(2, &c, 1);
 	return (1);
 }

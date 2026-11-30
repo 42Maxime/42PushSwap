@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:09:52 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/30 11:46:16 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:22:03 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	compute_disorder(t_all *all)
 	i = 0;
 	mistakes = 0;
 	total_pairs = 0;
-	while (i < all->tsa - 1) // MONTRER -1 A MAXIME 30/11 10h45
+	while (i < all->tsa - 1)
 	{
 		j = i + 1;
 		while (j < all->tsa)
@@ -34,6 +34,7 @@ void	compute_disorder(t_all *all)
 		}
 		i++;
 	}
-	all->disorder_value = (mistakes / total_pairs) * 10000; // MONTRER -1 A MAXIME 30/11 10h45
+	all->disorder_value = (mistakes / total_pairs);
+	all->disorder_used = all->disorder_value * 10000;
 	return ;
 }
