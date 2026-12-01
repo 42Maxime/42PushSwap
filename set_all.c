@@ -6,7 +6,7 @@
 /*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:29:38 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 13:05:59 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:26:05 by viroy            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,13 @@ int	get_flag(t_all *all)
 	i = 1;
 	while (i < all->argc_copy)
 	{
-		if (strncmp(all->argv_copy[i], "--simple", 9) == 0)
+		if (ft_strncmp(all->argv_copy[i], "--simple", 9) == 0)
 			return (FLAG_SIMPLE);
-		if (strncmp(all->argv_copy[i], "--medium", 9) == 0)
+		if (ft_strncmp(all->argv_copy[i], "--medium", 9) == 0)
 			return (FLAG_MEDIUM);
-		if (strncmp(all->argv_copy[i], "--complex", 10) == 0)
+		if (ft_strncmp(all->argv_copy[i], "--complex", 10) == 0)
 			return (FLAG_COMPLEX);
-		if (strncmp(all->argv_copy[i], "--adaptive", 11) == 0)
+		if (ft_strncmp(all->argv_copy[i], "--adaptive", 11) == 0)
 			return (FLAG_ADAPTIVE);
 		i++;
 	}

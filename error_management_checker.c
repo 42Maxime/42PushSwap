@@ -6,7 +6,7 @@
 /*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:17:40 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 12:43:03 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:23:55 by viroy            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,27 +15,27 @@
 
 int	check_validity(char	*line)
 {
-	if (strncmp(line, "sa\n", 3) == 0)
+	if (ft_strncmp(line, "sa\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "sb\n", 3) == 0)
+	else if (ft_strncmp(line, "sb\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "ss\n", 3) == 0)
+	else if (ft_strncmp(line, "ss\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "ra\n", 3) == 0)
+	else if (ft_strncmp(line, "ra\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "rb\n", 3) == 0)
+	else if (ft_strncmp(line, "rb\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "rr\n", 3) == 0)
+	else if (ft_strncmp(line, "rr\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "rra\n", 3) == 0)
+	else if (ft_strncmp(line, "rra\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "rrb\n", 3) == 0)
+	else if (ft_strncmp(line, "rrb\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "rrr\n", 3) == 0)
+	else if (ft_strncmp(line, "rrr\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "pa\n", 3) == 0)
+	else if (ft_strncmp(line, "pa\n", 3) == 0)
 		return (0);
-	else if (strncmp(line, "pb\n", 3) == 0)
+	else if (ft_strncmp(line, "pb\n", 3) == 0)
 		return (0);
 	else
 		return (-1);
@@ -43,27 +43,27 @@ int	check_validity(char	*line)
 
 int	execute_func(char *line, t_all *all)
 {
-	if (strncmp(line, "sa\n", 3) == 0)
+	if (ft_strncmp(line, "sa\n", 3) == 0)
 		sa(all);
-	else if (strncmp(line, "sb\n", 3) == 0)
+	else if (ft_strncmp(line, "sb\n", 3) == 0)
 		sb(all);
-	else if (strncmp(line, "ss\n", 3) == 0)
+	else if (ft_strncmp(line, "ss\n", 3) == 0)
 		ss(all);
-	else if (strncmp(line, "ra\n", 3) == 0)
+	else if (ft_strncmp(line, "ra\n", 3) == 0)
 		ra(all);
-	else if (strncmp(line, "rb\n", 3) == 0)
+	else if (ft_strncmp(line, "rb\n", 3) == 0)
 		rb(all);
-	else if (strncmp(line, "rr\n", 3) == 0)
+	else if (ft_strncmp(line, "rr\n", 3) == 0)
 		rr(all);
-	else if (strncmp(line, "rra\n", 3) == 0)
+	else if (ft_strncmp(line, "rra\n", 3) == 0)
 		rra(all);
-	else if (strncmp(line, "rrb\n", 3) == 0)
+	else if (ft_strncmp(line, "rrb\n", 3) == 0)
 		rrb(all);
-	else if (strncmp(line, "rrr\n", 3) == 0)
+	else if (ft_strncmp(line, "rrr\n", 3) == 0)
 		rrr(all);
-	else if (strncmp(line, "pa\n", 3) == 0)
+	else if (ft_strncmp(line, "pa\n", 3) == 0)
 		pa(all);
-	else if (strncmp(line, "pb\n", 3) == 0)
+	else if (ft_strncmp(line, "pb\n", 3) == 0)
 		pb(all);
 	else
 		return (-1);

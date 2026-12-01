@@ -3,20 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:35:05 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 12:28:54 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 14:18:03 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 # include <stdlib.h>
-# include <string.h>
 # include <unistd.h>
 # include <stdarg.h>
-# include <stdio.h>
 # include <fcntl.h>
 # include <sys/stat.h>
 # include "get_next_line.h"
@@ -117,6 +115,9 @@ int		error_management(t_all *all);
 int		one_arg_error(t_all *all);
 int		check_validity(char	*line);
 void	get_maxou_line(t_all *all);
+int		little_sneaky(t_all *all);
+void	little_nb(t_all *all);
+void	search_two_min(t_all *all);
 
 // DISORDER
 void	compute_disorder(t_all *all);

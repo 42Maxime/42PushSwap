@@ -6,7 +6,7 @@
 /*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:30:14 by mafouche          #+#    #+#             */
-/*   Updated: 2026/12/01 12:59:55 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:21:03 by viroy            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int	main(int argc, char **argv)
 {
-	int		i;
 	t_all	all;
 
 	all.argc_copy = argc;
@@ -26,7 +25,6 @@ int	main(int argc, char **argv)
 		return (0);
 	}
 	set_all(&all);
-	i = 0;
 	all.bool = 1;
 	get_maxou_line(&all);
 	compute_disorder(&all);

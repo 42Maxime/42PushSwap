@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: viroy <viroy@student.42.fr>                +#+  +:+       +#+         #
+#    By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 11:50:17 by mafouche          #+#    #+#              #
-#    Updated: 2026/12/01 13:12:34 by viroy            ###   ########.fr        #
+#    Updated: 2026/12/01 13:54:50 by mafouche         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,7 +42,8 @@ COMMON_SRCS	= adaptive_algo.c \
 			  write.c \
 			  main2.c \
 			  ft_set_all.c \
-			  error_management.c
+			  error_management.c \
+			  little_sneaky_b.c
 
 MAIN_SRC	= main.c
 
