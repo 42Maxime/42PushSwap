@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+         #
+#    By: viroy <viroy@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 11:50:17 by mafouche          #+#    #+#              #
-#    Updated: 2026/11/30 17:36:44 by mafouche         ###   ########.fr        #
+#    Updated: 2026/12/01 12:31:15 by viroy            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,16 +35,21 @@ COMMON_SRCS	= srcs/adaptive_algo.c \
 			  srcs/medium_algo_2.c \
 			  srcs/medium_algo.c \
 			  srcs/set_all.c \
+			  srcs/set_all2.c \
 			  srcs/simple_algo.c \
 			  srcs/strlen.c \
 			  srcs/strncmp.c \
-			  srcs/write.c
+			  srcs/write.c \
+			  srcs/main2.c \
+			  srcs/ft_set_all.c \
+			  srcs/error_management.c
 
 MAIN_SRC	= srcs/main.c
 
-BONUS_SRCS	= srcs/checker_bonus.c \
+BONUS_SRCS	= srcs/checker_bonus_main.c \
 			  srcs/get_next_line.c \
-			  srcs/get_next_line_utils.c
+			  srcs/get_next_line_utils.c \
+			  srcs/error_management_checker.c
 
 COMMON_OBJS	= $(COMMON_SRCS:.c=.o)
 MAIN_OBJ	= $(MAIN_SRC:.c=.o)
