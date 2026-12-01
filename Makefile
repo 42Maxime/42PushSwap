@@ -6,7 +6,7 @@
 #    By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 11:50:17 by mafouche          #+#    #+#              #
-#    Updated: 2026/12/01 13:54:50 by mafouche         ###   ########.fr        #
+#    Updated: 2026/12/01 16:08:44 by mafouche         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME		= push_swap
 BONUS_NAME	= checker
 
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -Iinclude
+CFLAGS		= -Wall -Wextra -Werror
 
 COMMON_SRCS	= adaptive_algo.c \
 			  algo_and_bench.c \

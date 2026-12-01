@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:30:59 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 15:20:53 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:04:14 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,49 @@ void	little_nb(t_all *all)
 	}
 }
 
-void	search_two_min(t_all *all)
+int	find_min_sneaky(t_all *all)
 {
-	
+	int	i;
+	int	min;
+
+	i = 0;
+	min = all->fa;	
+	while (i < all->tsa -1)
+	{
+		if (all->stack_a[i] < all->stack_a[min])
+			min = i;
+		i++;
+	}
+	return (i);
+}
+
+void	push_two_min(t_all *all)
+{
+	int	i;
+	int	x;
+
+	x = 0;
+	while (x++ < 2)
+	{
+		i = find_min_sneaky(all);
+		if (i <= all->tsa / 2)
+		{
+			while (i > 0)
+			{
+				ra(all);
+				i--;
+			}
+		}
+		else if (i > all->tsa / 2)
+		{
+			while (i < all->tsa)
+			{
+				rra(all);
+				i++;
+			}
+		}
+		pa(all);
+	}
 }
 
 
@@ -52,7 +92,7 @@ int	little_sneaky(t_all *all)
 	}
 	else if (all->n_args == 5)
 	{
-		search_two_min(all);
+		push_two_min(all);
 		little_nb(all);
 		pa(all);
 		pa(all);
