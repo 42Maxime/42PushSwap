@@ -6,7 +6,7 @@
 /*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:27:31 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 12:44:48 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:04:17 by viroy            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,15 @@
 
 int	is_really_a_flag(t_all *all, char *str)
 {
-	int	j;
-
-	j = ft_strlen(str);
-	if (strncmp(str, "--simple", j) == 0)
+	if (strncmp(str, "--simple", 9) == 0)
 		return (0);
-	else if (strncmp(str, "--medium", j) == 0)
+	else if (strncmp(str, "--medium", 9) == 0)
 		return (0);
-	else if (strncmp(str, "--complex", j) == 0)
+	else if (strncmp(str, "--complex", 10) == 0)
 		return (0);
-	else if (strncmp(str, "--adaptive", j) == 0)
+	else if (strncmp(str, "--adaptive", 11) == 0)
 		return (0);
-	else if (strncmp(str, "--bench", j) == 0)
+	else if (strncmp(str, "--bench", 8) == 0)
 	{
 		all->bench = FLAG_BENCH;
 		return (0);

@@ -6,7 +6,7 @@
 /*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:38:06 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 12:42:39 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:10:31 by viroy            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ void	complex_algo(t_all *all)
 	int	i;
 	int	*stack_tmp;
 
+	if (all->disorder_value == 0)
+		return ;
 	stack_tmp = malloc(sizeof(int) * all->n_args);
 	if (!stack_tmp)
 		return ;

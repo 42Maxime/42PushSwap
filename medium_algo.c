@@ -6,7 +6,7 @@
 /*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:29:29 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 12:45:09 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:10:14 by viroy            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,8 @@ void	medium_algo(t_all *all)
 	int	i;
 	int	*stack_tmp;
 
+	if (all->disorder_value == 0)
+		return ;
 	stack_tmp = malloc(sizeof(int) * all->n_args);
 	if (!stack_tmp)
 		return ;

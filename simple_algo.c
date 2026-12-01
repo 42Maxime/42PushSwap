@@ -6,7 +6,7 @@
 /*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:10:00 by mafouche          #+#    #+#             */
-/*   Updated: 2026/12/01 12:45:27 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 13:09:46 by viroy            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@ void	simple_algo(t_all *all)
 	int	min;
 	int	x;
 
+	if (all->disorder_value == 0)
+		return ;
 	while (all->tsa > 0)
 	{
 		min = find_min_value(all);

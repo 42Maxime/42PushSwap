@@ -6,7 +6,7 @@
 #    By: viroy <viroy@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 11:50:17 by mafouche          #+#    #+#              #
-#    Updated: 2026/12/01 12:31:15 by viroy            ###   ########.fr        #
+#    Updated: 2026/12/01 13:12:34 by viroy            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,40 +16,40 @@ BONUS_NAME	= checker
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror -Iinclude
 
-COMMON_SRCS	= srcs/adaptive_algo.c \
-			  srcs/algo_and_bench.c \
-			  srcs/atoi.c \
-			  srcs/complex_algo.c \
-			  srcs/convert_disorder.c \
-			  srcs/disorder.c \
-			  srcs/ft_calloc.c \
-			  srcs/ft_itoa.c \
-			  srcs/ft_memcpy.c \
-			  srcs/ft_print_char_string_percent.c \
-			  srcs/ft_print_hex_pointer_integer.c \
-			  srcs/ft_printf.c \
-			  srcs/func_1.c \
-			  srcs/func_2.c \
-			  srcs/func_3.c \
-			  srcs/is_digit.c \
-			  srcs/medium_algo_2.c \
-			  srcs/medium_algo.c \
-			  srcs/set_all.c \
-			  srcs/set_all2.c \
-			  srcs/simple_algo.c \
-			  srcs/strlen.c \
-			  srcs/strncmp.c \
-			  srcs/write.c \
-			  srcs/main2.c \
-			  srcs/ft_set_all.c \
-			  srcs/error_management.c
+COMMON_SRCS	= adaptive_algo.c \
+			  algo_and_bench.c \
+			  atoi.c \
+			  complex_algo.c \
+			  convert_disorder.c \
+			  disorder.c \
+			  ft_calloc.c \
+			  ft_itoa.c \
+			  ft_memcpy.c \
+			  ft_print_char_string_percent.c \
+			  ft_print_hex_pointer_integer.c \
+			  ft_printf.c \
+			  func_1.c \
+			  func_2.c \
+			  func_3.c \
+			  is_digit.c \
+			  medium_algo_2.c \
+			  medium_algo.c \
+			  set_all.c \
+			  set_all2.c \
+			  simple_algo.c \
+			  strlen.c \
+			  strncmp.c \
+			  write.c \
+			  main2.c \
+			  ft_set_all.c \
+			  error_management.c
 
-MAIN_SRC	= srcs/main.c
+MAIN_SRC	= main.c
 
-BONUS_SRCS	= srcs/checker_bonus_main.c \
-			  srcs/get_next_line.c \
-			  srcs/get_next_line_utils.c \
-			  srcs/error_management_checker.c
+BONUS_SRCS	= checker_bonus_main.c \
+			  get_next_line.c \
+			  get_next_line_utils.c \
+			  error_management_checker.c
 
 COMMON_OBJS	= $(COMMON_SRCS:.c=.o)
 MAIN_OBJ	= $(MAIN_SRC:.c=.o)

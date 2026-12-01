@@ -6,7 +6,7 @@
 /*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:30:14 by mafouche          #+#    #+#             */
-/*   Updated: 2026/12/01 12:42:30 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 12:59:55 by viroy            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	main(int argc, char **argv)
 
 	all.argc_copy = argc;
 	all.argv_copy = argv;
+	all.bench = 0;
 	if (error_management(&all) < 0)
 	{
 		write(2, "Error\n", 6);
