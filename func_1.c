@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   func_1.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:26:34 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 12:43:46 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/01 16:55:43 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ void	sb(t_all *all)
 {
 	int	temp;
 
-	if (all->tsa < 2)
+	if (all->tsb < 2)
 		return ;
 	temp = all->stack_b[all->fb];
 	all->stack_b[all->fb] = all->stack_b[all->fb + 1];

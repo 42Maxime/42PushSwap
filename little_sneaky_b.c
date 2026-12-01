@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:30:59 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 16:49:27 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:01:19 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 void	little_nb(t_all *all)
 {
-	if (all->disorder_value == 1)
+	if (all->stack_a[all->fa] > all->stack_a[all->fa + 1]
+		&& (all->stack_a[all->fa + 1] > all->stack_a[all->fa + 2]))
 	{
 		ra(all);
 		sa(all);
@@ -43,11 +44,11 @@ int	find_min_sneaky(t_all *all)
 	int	i;
 	int	min;
 
-	i = 0;
-	min = all->fa;	
+	i = 1;
+	min = 0;
 	while (i < all->tsa)
 	{
-		if (all->stack_a[i] < all->stack_a[all->fa + i])
+		if (all->stack_a[all->fa + i] < all->stack_a[all->fa + min])
 			min = i;
 		i++;
 	}
