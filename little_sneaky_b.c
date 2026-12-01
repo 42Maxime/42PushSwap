@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:30:59 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 16:04:14 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:49:27 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,19 @@ void	little_nb(t_all *all)
 		ra(all);
 		sa(all);
 	}
-	if (all->stack_a[0] > all->stack_a[1] && all->stack_a[1] < all->stack_a[2]
-		&& (all->stack_a[0] > all->stack_a[2]))
+	if (all->stack_a[all->fa] > all->stack_a[all->fa + 1]
+		&&(all->stack_a[all->fa + 1] < all->stack_a[all->fa + 2])
+		&& (all->stack_a[all->fa] > all->stack_a[all->fa + 2]))
 		ra(all);
-	if (all->stack_a[0] > all->stack_a[1] && all->stack_a[1] < all->stack_a[2])
+	if (all->stack_a[all->fa] > all->stack_a[all->fa + 1]
+		&& (all->stack_a[all->fa + 1] < all->stack_a[all->fa + 2]))
 		sa(all);
-	if (all->stack_a[0] < all->stack_a[1] && all->stack_a[1] > all->stack_a[2]
-		&& (all->stack_a[0] > all->stack_a[2]))
+	if (all->stack_a[all->fa] < all->stack_a[all->fa + 1]
+		&& (all->stack_a[all->fa + 1] > all->stack_a[all->fa + 2])
+		&& (all->stack_a[all->fa] > all->stack_a[all->fa + 2]))
 		rra(all);
-	if (all->stack_a[0] < all->stack_a[1] && all->stack_a[1] > all->stack_a[2])
+	if (all->stack_a[all->fa] < all->stack_a[all->fa + 1]
+		&& (all->stack_a[all->fa + 1] > all->stack_a[all->fa + 2]))
 	{
 		sa(all);
 		ra(all);
@@ -41,13 +45,13 @@ int	find_min_sneaky(t_all *all)
 
 	i = 0;
 	min = all->fa;	
-	while (i < all->tsa -1)
+	while (i < all->tsa)
 	{
-		if (all->stack_a[i] < all->stack_a[min])
+		if (all->stack_a[i] < all->stack_a[all->fa + i])
 			min = i;
 		i++;
 	}
-	return (i);
+	return (min);
 }
 
 void	push_two_min(t_all *all)
@@ -61,21 +65,15 @@ void	push_two_min(t_all *all)
 		i = find_min_sneaky(all);
 		if (i <= all->tsa / 2)
 		{
-			while (i > 0)
-			{
+			while (i-- > 0)
 				ra(all);
-				i--;
-			}
 		}
 		else if (i > all->tsa / 2)
 		{
-			while (i < all->tsa)
-			{
+			while (i++ < all->tsa)
 				rra(all);
-				i++;
-			}
 		}
-		pa(all);
+		pb(all);
 	}
 }
 
