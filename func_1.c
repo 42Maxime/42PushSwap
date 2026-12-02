@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:26:34 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/02 14:30:18 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:42:17 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ void	sb(t_all *all)
 
 void	ss(t_all *all)
 {
-	if (all->bool = 1)
+	if (all->bool == 1)
 	{
 		sa(all);
 		sb(all);

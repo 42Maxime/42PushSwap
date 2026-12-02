@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_management.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:16:59 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 12:43:08 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/02 15:03:56 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	one_arg_error(t_all *all)
 {
 	int			i;
 
-	i = 2 + all->flag_counter;
+	i = 1 + all->flag_counter;
 	if (i == all->argc_copy)
 		return (-1);
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:09:47 by mafouche          #+#    #+#             */
-/*   Updated: 2026/12/02 14:31:36 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:42:14 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	rb(t_all *all)
 
 void	rr(t_all *all)
 {
-	if (all->bool = 1)
+	if (all->bool == 1)
 	{
 		ra(all);
 		rb(all);
