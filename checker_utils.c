@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:17:40 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/02 14:16:17 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:20:35 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,10 @@ int	get_maxou_line(t_all *all)
 	while (line != NULL)
 	{
 		if (check_validity(line) == -1 || all->argc_copy <= 1)
+		{
+			free(line);
 			return (-1);
+		}
 		else
 			execute_func(line, all);
 		free(line);
