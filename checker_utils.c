@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:17:40 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/02 14:11:18 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:16:17 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	execute_func(char *line, t_all *all)
 	return (0);
 }
 
-void	get_maxou_line(t_all *all)
+int	get_maxou_line(t_all *all)
 {
 	char	*line;
 
@@ -85,5 +85,5 @@ void	get_maxou_line(t_all *all)
 		line = get_next_line(0);
 	}
 	free(line);
-	return ;
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:35:05 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 16:04:26 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:15:51 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,7 @@ int		set_all(t_all *all);
 int		error_management(t_all *all);
 int		one_arg_error(t_all *all);
 int		check_validity(char	*line);
-void	get_maxou_line(t_all *all);
+int		get_maxou_line(t_all *all);
 int		little_sneaky(t_all *all);
 void	little_nb(t_all *all);
 void	push_two_min(t_all *all);

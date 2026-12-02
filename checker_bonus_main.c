@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:30:14 by mafouche          #+#    #+#             */
-/*   Updated: 2026/12/02 14:10:42 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:17:09 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,12 @@ int	main(int argc, char **argv)
 	if (error_management(&all) < 0)
 	{
 		write(2, "Error\n", 6);
-		return (free(all.stack_a), free(all.stack_b), 0);
+		return (0);
 	}
 	set_all(&all);
 	all.bool = 1;
-	get_maxou_line(&all);
+	if (get_maxou_line(&all) < 0);
+		return (free(all.stack_a), free(all.stack_b), 0);
 	compute_disorder(&all);
 	if (all.disorder_value == 0)
 		write(1, "OK\n", 3);
