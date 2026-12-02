@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:44:33 by mafouche          #+#    #+#             */
-/*   Updated: 2026/12/02 14:52:47 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:13:08 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	main(int argc, char **argv)
 	if (one_arg_error(&all) < 0)
 		return (0);
 	set_all(&all);
-	if ((all.flag_type == 0 && all.flag_type == FLAG_ADAPTIVE)
+	if ((all.flag_type == 0 || all.flag_type == FLAG_ADAPTIVE)
 		&& little_sneaky(&all) == 1)
 	{
 		show_bench(&all);

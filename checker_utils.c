@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:17:40 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/02 14:20:35 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:14:04 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,11 @@ int	check_validity(char	*line)
 		return (0);
 	else if (ft_strncmp(line, "rr\n", 3) == 0)
 		return (0);
-	else if (ft_strncmp(line, "rra\n", 3) == 0)
+	else if (ft_strncmp(line, "rra\n", 4) == 0)
 		return (0);
-	else if (ft_strncmp(line, "rrb\n", 3) == 0)
+	else if (ft_strncmp(line, "rrb\n", 4) == 0)
 		return (0);
-	else if (ft_strncmp(line, "rrr\n", 3) == 0)
+	else if (ft_strncmp(line, "rrr\n", 4) == 0)
 		return (0);
 	else if (ft_strncmp(line, "pa\n", 3) == 0)
 		return (0);
@@ -55,11 +55,11 @@ int	execute_func(char *line, t_all *all)
 		rb(all);
 	else if (ft_strncmp(line, "rr\n", 3) == 0)
 		rr(all);
-	else if (ft_strncmp(line, "rra\n", 3) == 0)
+	else if (ft_strncmp(line, "rra\n", 4) == 0)
 		rra(all);
-	else if (ft_strncmp(line, "rrb\n", 3) == 0)
+	else if (ft_strncmp(line, "rrb\n", 4) == 0)
 		rrb(all);
-	else if (ft_strncmp(line, "rrr\n", 3) == 0)
+	else if (ft_strncmp(line, "rrr\n", 4) == 0)
 		rrr(all);
 	else if (ft_strncmp(line, "pa\n", 3) == 0)
 		pa(all);
