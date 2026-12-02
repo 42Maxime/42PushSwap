@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   func_3.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:09:44 by mafouche          #+#    #+#             */
-/*   Updated: 2026/12/01 12:43:56 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/02 14:32:14 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,19 @@ void	rrb(t_all *all)
 
 void	rrr(t_all *all)
 {
-	all->bool = 1;
-	rra(all);
-	rrb(all);
-	all->bool = 0;
-	ft_putstr_fd("rrr\n", 1);
+	if (all->bool = 1)
+	{
+		rra(all);
+		rrb(all);
+	}
+	else
+	{
+		all->bool = 1;
+		rra(all);
+		rrb(all);
+		all->bool = 0;
+		ft_putstr_fd("rrr\n", 1);
+	}
 	all->rrr_count += 1;
 	all->count_all_ops += 1;
 }

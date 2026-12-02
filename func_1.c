@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:26:34 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 16:55:43 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:30:18 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,11 +74,19 @@ void	sb(t_all *all)
 
 void	ss(t_all *all)
 {
-	all->bool = 1;
-	sa(all);
-	sb(all);
-	all->bool = 0;
-	ft_putstr_fd("ss\n", 1);
+	if (all->bool = 1)
+	{
+		sa(all);
+		sb(all);
+	}
+	else
+	{
+		all->bool = 1;
+		sa(all);
+		sb(all);
+		all->bool = 0;
+		ft_putstr_fd("ss\n", 1);
+	}
 	all->ss_count += 1;
 	all->count_all_ops += 1;
 }
