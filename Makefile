@@ -6,7 +6,7 @@
 #    By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 11:50:17 by mafouche          #+#    #+#              #
-#    Updated: 2026/12/01 16:08:44 by mafouche         ###   ########.fr        #
+#    Updated: 2026/12/02 14:10:19 by mafouche         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,7 +50,7 @@ MAIN_SRC	= main.c
 BONUS_SRCS	= checker_bonus_main.c \
 			  get_next_line.c \
 			  get_next_line_utils.c \
-			  error_management_checker.c
+			  checker_utils.c
 
 COMMON_OBJS	= $(COMMON_SRCS:.c=.o)
 MAIN_OBJ	= $(MAIN_SRC:.c=.o)

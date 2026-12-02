@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 13:30:59 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 17:01:19 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:06:24 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	little_nb(t_all *all)
 		sa(all);
 	}
 	if (all->stack_a[all->fa] > all->stack_a[all->fa + 1]
-		&&(all->stack_a[all->fa + 1] < all->stack_a[all->fa + 2])
+		&& (all->stack_a[all->fa + 1] < all->stack_a[all->fa + 2])
 		&& (all->stack_a[all->fa] > all->stack_a[all->fa + 2]))
 		ra(all);
 	if (all->stack_a[all->fa] > all->stack_a[all->fa + 1]
@@ -77,7 +77,6 @@ void	push_two_min(t_all *all)
 		pb(all);
 	}
 }
-
 
 int	little_sneaky(t_all *all)
 {

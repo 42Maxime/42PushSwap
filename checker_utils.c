@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   error_management_checker.c                         :+:      :+:    :+:   */
+/*   checker_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:17:40 by viroy             #+#    #+#             */
-/*   Updated: 2026/12/01 13:23:55 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/02 14:11:18 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,17 +70,6 @@ int	execute_func(char *line, t_all *all)
 	return (0);
 }
 
-int	free_ft_gnl(char *line)
-{
-	if (check_validity(line) == -1)
-	{
-		write(2, "Error\n", 6);
-		free(line);
-		return (-1);
-	}
-	return (0);
-}
-
 void	get_maxou_line(t_all *all)
 {
 	char	*line;
@@ -88,16 +77,13 @@ void	get_maxou_line(t_all *all)
 	line = get_next_line(0);
 	while (line != NULL)
 	{
-		if (free_ft_gnl(line) == -1 || all->argc_copy <= 1)
-		{
-			free(all->stack_a);
-			free(all->stack_b);
-			return ;
-		}
+		if (check_validity(line) == -1 || all->argc_copy <= 1)
+			return (-1);
 		else
 			execute_func(line, all);
 		free(line);
 		line = get_next_line(0);
 	}
+	free(line);
 	return ;
 }

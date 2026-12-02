@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus_main.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: viroy <viroy@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:30:14 by mafouche          #+#    #+#             */
-/*   Updated: 2026/12/01 13:21:03 by viroy            ###   ########.fr       */
+/*   Updated: 2026/12/02 14:10:42 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	main(int argc, char **argv)
 	if (error_management(&all) < 0)
 	{
 		write(2, "Error\n", 6);
-		return (0);
+		return (free(all.stack_a), free(all.stack_b), 0);
 	}
 	set_all(&all);
 	all.bool = 1;
